@@ -17,13 +17,16 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,560;1,9..144,340;1,9..144,560&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 	<link rel="stylesheet" href="style.css?v=2026-ledger" />
+	<link rel="stylesheet" href="keyboard.css?v=1" />
 </head>
 <body>
 
 	<!-- Masthead -->
 	<header class="nav" id="top">
 		<a href="#top" class="nav__brand">Fariza&nbsp;Zakaria</a>
-		<span class="nav__yr">Kuala&nbsp;Lumpur</span>
+		<span class="nav__yr">Portfolio</span>
+		<!-- Menu removed: the hero keyboard is the section navigation.
+			 Restore by swapping this block back:
 		<button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
 			<span></span><span></span><span></span>
 		</button>
@@ -34,6 +37,7 @@
 			<a href="#skills">Skills</a>
 			<a href="#contact">Contact</a>
 		</nav>
+		-->
 	</header>
 
 	<main>
@@ -41,7 +45,7 @@
 		<!-- Hero -->
 		<section class="hero" id="hero">
 			<div class="hero__main">
-				<p class="hero__eyebrow intro intro-1">Finance · Kuala Lumpur, Malaysia</p>
+				<p class="hero__eyebrow intro intro-1">Finance · Data · Automation</p>
 				<h1 class="hero__title">
 					<span class="line"><span class="line__in intro-2">Less busywork.</span></span>
 					<span class="line"><em class="line__in intro-3">Better workflows.</em></span>
@@ -57,9 +61,71 @@
 					</div>
 				</div>
 			</div>
-			<div class="hero__aside intro intro-4" aria-hidden="true">
+			<div class="hero__aside intro intro-4">
+				<!-- Ledger grid kept for easy revert — restore by swapping this block back
+					 (its CSS in style.css and JS in script.js remain untouched):
 				<div class="ledgergrid" id="ledgerGrid"></div>
 				<p class="ledgergrid__cap">Checks run monthly. <span class="ledgergrid__flag" id="gridFlag">exception → routed</span></p>
+				-->
+				<div class="kbwrap" id="kbWrap">
+					<div class="kb__scene" id="kbScene">
+						<nav class="kb__board" id="kbBoard" aria-label="Section shortcuts">
+							<span class="kb__ground" aria-hidden="true"></span>
+							<span class="kb__case kb__case--front" aria-hidden="true"></span>
+							<span class="kb__case kb__case--left" aria-hidden="true"></span>
+							<span class="kb__case kb__case--right" aria-hidden="true"></span>
+							<a class="kb__key" href="#about" aria-label="Jump to About">
+								<span class="kb__cube" aria-hidden="true">
+									<span class="kb__face kb__face--top">about</span>
+									<span class="kb__face kb__face--front"></span>
+									<span class="kb__face kb__face--left"></span>
+									<span class="kb__face kb__face--right"></span>
+								</span>
+							</a>
+							<a class="kb__key" href="#solutions" aria-label="Jump to Selected work">
+								<span class="kb__cube" aria-hidden="true">
+									<span class="kb__face kb__face--top">work</span>
+									<span class="kb__face kb__face--front"></span>
+									<span class="kb__face kb__face--left"></span>
+									<span class="kb__face kb__face--right"></span>
+								</span>
+							</a>
+							<a class="kb__key" href="#build" aria-label="Jump to What I build">
+								<span class="kb__cube" aria-hidden="true">
+									<span class="kb__face kb__face--top">build</span>
+									<span class="kb__face kb__face--front"></span>
+									<span class="kb__face kb__face--left"></span>
+									<span class="kb__face kb__face--right"></span>
+								</span>
+							</a>
+							<a class="kb__key" href="#skills" aria-label="Jump to Skills and tools">
+								<span class="kb__cube" aria-hidden="true">
+									<span class="kb__face kb__face--top">skills</span>
+									<span class="kb__face kb__face--front"></span>
+									<span class="kb__face kb__face--left"></span>
+									<span class="kb__face kb__face--right"></span>
+								</span>
+							</a>
+							<a class="kb__key kb__key--ink" href="#top" aria-label="Back to top">
+								<span class="kb__cube" aria-hidden="true">
+									<span class="kb__face kb__face--top">FZ</span>
+									<span class="kb__face kb__face--front"></span>
+									<span class="kb__face kb__face--left"></span>
+									<span class="kb__face kb__face--right"></span>
+								</span>
+							</a>
+							<a class="kb__key kb__key--ox" href="#contact" aria-label="Jump to Contact">
+								<span class="kb__cube" aria-hidden="true">
+									<span class="kb__face kb__face--top">hire me</span>
+									<span class="kb__face kb__face--front"></span>
+									<span class="kb__face kb__face--left"></span>
+									<span class="kb__face kb__face--right"></span>
+								</span>
+							</a>
+						</nav>
+					</div>
+					<p class="kb__cap">Shortcut keys · <em>press one</em></p>
+				</div>
 			</div>
 			<div class="hero__rule intro intro-5" aria-hidden="true"><i></i></div>
 			<div class="hero__meta intro intro-5" aria-hidden="true">
@@ -83,9 +149,8 @@
 						routine: reports, reconciliations, and month-end tasks that came around again and again.
 					</p>
 					<p class="reveal">
-						After a while I got curious about the repetitive parts. If I was copying the same
-						numbers every month, there was probably a simpler way to do it, so I started looking
-						for one.
+						After a while I got curious. If I was copying the same numbers every month, there
+						was probably a simpler way to do it, so I started looking for one.
 					</p>
 					<p class="reveal">
 						That curiosity gradually pulled me into data analytics, automation, and building small
@@ -93,8 +158,8 @@
 						better ways of doing everyday work.
 					</p>
 					<p class="reveal">
-						These days I mostly build small internal tools. Nothing fancy. Just practical things
-						that save people time, cut down on manual work, and actually get used.
+						These days that's most of what I do. Nothing fancy — just practical tools that save
+						people time, cut down on manual work, and actually get used.
 					</p>
 				</div>
 			</div>
@@ -118,7 +183,11 @@
 					<div><dt>Solution</dt><dd>Built a Python and SQL pipeline using synthetic billing data to compare records from nine sources, check for inconsistencies and flag items that need further review.</dd></div>
 					<div><dt>Value</dt><dd>Helps identify possible billing issues earlier, reduces unnecessary checks and makes it easier to understand why each item was flagged. The process is repeatable and tested with 25 automated tests.</dd></div>
 				</dl>
-				<p class="entry__links"><span class="entry__lock">🔒 Private repository | Source code not publicly available</span></p>
+				<p class="entry__links">
+					<a href="case-study-billing-reconciliation.html">Read case study →</a>
+					<a href="billing-reconciliation-dashboard.html">Live dashboard</a>
+					<span class="entry__lock">🔒 Source repository private — walkthrough on request</span>
+				</p>
 			</article>
 
 			<article class="entry reveal">
@@ -179,7 +248,7 @@
 			</div>
 			<p class="section__lede reveal">The kinds of solutions I enjoy working on:</p>
 			<div class="build">
-				<div class="build__item reveal"><h4>Finance workflow automation</h4><p>Taking the manual, repetitive steps in finance work and automating them.</p></div>
+				<div class="build__item reveal"><h4>Finance workflow automation</h4><p>Taking the tedious, manual steps in finance work and automating them.</p></div>
 				<div class="build__item reveal"><h4>Internal business applications</h4><p>Small, practical apps that fit the way a team actually works.</p></div>
 				<div class="build__item reveal"><h4>Interactive dashboards</h4><p>Clear views of the numbers that matter, without the spreadsheet wrangling.</p></div>
 				<div class="build__item reveal"><h4>Reporting automation</h4><p>Turning recurring reports into a few clicks instead of hours of work.</p></div>
@@ -312,5 +381,6 @@
 	</main>
 
 	<script src="script.js?v=2026-ledger"></script>
+	<script src="keyboard.js?v=1"></script>
 </body>
 </html>

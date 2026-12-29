@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Billing Reconciliation Dashboard</title>
+<meta name="description" content="Assurance dashboard generated from the synthetic-data billing reconciliation pipeline by Fariza Zakaria." />
+<meta name="robots" content="index,follow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,560;1,9..144,340&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root { --paper:#F7F4EC; --ink:#1A1C1E; --ink2:#55554E; --ox:#7D2A2A;
+  --disp:'Fraunces', Georgia, serif; --body:'Inter', Helvetica, Arial, sans-serif; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--paper); color:var(--ink); font-family:var(--body);
+  font-size:15.5px; line-height:1.55; font-feature-settings:"tnum";
+  max-width:1060px; margin:0 auto; padding:28px 16px 60px; overflow-x:clip; }
+a { color:var(--ink); }
+a:hover { color:var(--ox); }
+.top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  border-bottom:1px solid var(--ink); padding-bottom:10px; font-size:13px; font-weight:600; }
+h1 { font-family:var(--disp); font-weight:400; font-size:clamp(26px,4.5vw,40px); margin:26px 0 6px; }
+.sub { color:var(--ink2); max-width:720px; }
+.disclose { border:1px solid var(--ink); border-left:4px solid var(--ox); padding:10px 14px;
+  margin:18px 0 8px; font-size:13.5px; }
+.runmeta { color:var(--ink2); font-size:12.5px; letter-spacing:.03em; margin-bottom:26px; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px;
+  background:rgba(26,28,30,.25); border:1px solid var(--ink); margin-bottom:34px; }
+.kpi { background:var(--paper); padding:14px 14px 12px; display:flex; flex-direction:column; }
+.kpi__value { font-family:var(--disp); font-size:32px; line-height:1.1; }
+.kpi__label { font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--ink2); margin-top:4px; }
+.kpi__note { font-size:11.5px; color:var(--ink2); margin-top:2px; }
+section { margin-bottom:36px; }
+h2 { font-family:var(--disp); font-weight:400; font-size:22px; border-bottom:1px solid var(--ink);
+  padding-bottom:6px; margin-bottom:6px; }
+.note { color:var(--ink2); font-size:13px; margin-bottom:14px; }
+.bar { display:grid; grid-template-columns:58px minmax(90px,210px) 1fr 44px; gap:10px;
+  align-items:center; padding:3px 0; }
+.bar__key { font-size:12.5px; font-weight:600; letter-spacing:.04em; }
+.bar__name { font-size:12.5px; color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bar__track { background:rgba(26,28,30,.08); height:16px; }
+.bar__fill { display:block; height:100%; background:var(--ink); border-radius:0 4px 4px 0; }
+.bar__val { font-size:13px; font-weight:600; text-align:right; }
+.bar:hover .bar__fill, .bar:focus .bar__fill { background:var(--ox); }
+.segbar { display:flex; gap:2px; height:34px; margin:10px 0 10px; }
+.seg { display:flex; align-items:center; justify-content:center; min-width:14px; }
+.seg__n { font-size:12px; font-weight:700; color:var(--paper); }
+.legend { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; }
+.lg { display:inline-flex; align-items:center; gap:6px; }
+.lg__dot { width:11px; height:11px; display:inline-block; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:7px 10px; border-bottom:1px solid rgba(26,28,30,.25); }
+th { font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2); border-bottom:1px solid var(--ink); }
+.num { text-align:right; }
+.flag { color:var(--ox); font-weight:700; }
+.ok { color:var(--ink2); }
+#tip { position:fixed; max-width:300px; background:var(--ink); color:var(--paper); font-size:12.5px;
+  line-height:1.45; padding:8px 10px; pointer-events:none; opacity:0; transition:opacity .15s; z-index:9; }
+footer { border-top:1px solid var(--ink); padding-top:12px; font-size:12.5px; color:var(--ink2);
+  display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+@media (max-width:560px) { .bar { grid-template-columns:48px 1fr 44px; } .bar__name { display:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html">← Fariza Zakaria · Portfolio</a>
+  <a href="case-study-billing-reconciliation.html">Case study →</a>
+</header>
+
+<h1>Billing Reconciliation — Assurance Dashboard</h1>
+<p class="sub">One pipeline run: what was checked, what was raised, and whether the totals tie.</p>
+<div class="disclose"><strong>Synthetic data only</strong> — generated from a fixed seed. No real
+customer, billing or employer data anywhere.</div>
+<p class="runmeta">Run 2026-10-15 · 9 sources · 2,928 rows checked ·
+8 data-quality checks · 25 automated tests passing</p>
+
+<div class="kpis">
+<div class="kpi"><span class="kpi__value">83</span><span class="kpi__label">Findings raised</span></div>
+<div class="kpi"><span class="kpi__value">58</span><span class="kpi__label">Unique records affected</span><span class="kpi__note">one record can trip several rules</span></div>
+<div class="kpi"><span class="kpi__value">10/10</span><span class="kpi__label">Rules triggered</span></div>
+<div class="kpi"><span class="kpi__value">8</span><span class="kpi__label">Data checks</span><span class="kpi__note">2 caught planted defects</span></div>
+<div class="kpi"><span class="kpi__value">4,655,280</span><span class="kpi__label">Net billed</span><span class="kpi__note">synthetic units · ties to source</span></div>
+</div>
+
+<section>
+  <h2>Findings by rule</h2>
+  <p class="note">Hover a bar for what each rule detects.</p>
+  <div class="bar" tabindex="0" data-tip="Expected billing missing — An order line has a scheduled billing period with no invoice raised. (26 unique records)"><span class="bar__key">RA01</span><span class="bar__name">Expected billing missing</span><span class="bar__track"><span class="bar__fill" style="width:100.0%"></span></span><span class="bar__val">32</span></div><div class="bar" tabindex="0" data-tip="Duplicate billing — More than one invoice exists for the same order line and billing period. (15 unique records)"><span class="bar__key">RA02</span><span class="bar__name">Duplicate billing</span><span class="bar__track"><span class="bar__fill" style="width:53.1%"></span></span><span class="bar__val">17</span></div><div class="bar" tabindex="0" data-tip="Duplicate already credited — A duplicate invoice has a matching credit note of the same value. (7 unique records)"><span class="bar__key">RA06</span><span class="bar__name">Duplicate already credited</span><span class="bar__track"><span class="bar__fill" style="width:25.0%"></span></span><span class="bar__val">8</span></div><div class="bar" tabindex="0" data-tip="Billed amount differs from schedule — Invoiced amount does not equal the scheduled amount for that period. (7 unique records)"><span class="bar__key">RA05</span><span class="bar__name">Billed amount differs from schedule</span><span class="bar__track"><span class="bar__fill" style="width:21.9%"></span></span><span class="bar__val">7</span></div><div class="bar" tabindex="0" data-tip="Quantity disagrees with operational inventory — Contracted quantity does not match the quantity recorded in the operational system. (5 unique records)"><span class="bar__key">RA08</span><span class="bar__name">Quantity disagrees with operational inventory</span><span class="bar__track"><span class="bar__fill" style="width:15.6%"></span></span><span class="bar__val">5</span></div><div class="bar" tabindex="0" data-tip="Customer reference format inconsistent — The same customer is keyed differently across source extracts. (4 unique records)"><span class="bar__key">RA09</span><span class="bar__name">Customer reference format inconsistent</span><span class="bar__track"><span class="bar__fill" style="width:12.5%"></span></span><span class="bar__val">4</span></div><div class="bar" tabindex="0" data-tip="Billing after termination — An invoice exists for a period after the service terminated, with no later reinstatement. (3 unique records)"><span class="bar__key">RA03</span><span class="bar__name">Billing after termination</span><span class="bar__track"><span class="bar__fill" style="width:9.4%"></span></span><span class="bar__val">3</span></div><div class="bar" tabindex="0" data-tip="Orphan invoice — An invoice references an order line that does not exist in the contract data. (3 unique records)"><span class="bar__key">RA04</span><span class="bar__name">Orphan invoice</span><span class="bar__track"><span class="bar__fill" style="width:9.4%"></span></span><span class="bar__val">3</span></div><div class="bar" tabindex="0" data-tip="Lifecycle sequence invalid — Service lifecycle events are out of order, for example a termination before activation. (3 unique records)"><span class="bar__key">RA10</span><span class="bar__name">Lifecycle sequence invalid</span><span class="bar__track"><span class="bar__fill" style="width:9.4%"></span></span><span class="bar__val">3</span></div><div class="bar" tabindex="0" data-tip="Credit note without invoice reference — A credit note carries no invoice number, or references an invoice that does not exist. (1 unique records)"><span class="bar__key">RA07</span><span class="bar__name">Credit note without invoice reference</span><span class="bar__track"><span class="bar__fill" style="width:3.1%"></span></span><span class="bar__val">1</span></div>
+</section>
+
+<section>
+  <h2>Findings by outcome</h2>
+  <p class="note">Every finding goes to review. Nothing is confirmed automatically.</p>
+  <div class="segbar"><span class="seg" style="width:48.2%;background:#B04545" data-tip="Needs business input: 40 findings (48%)" tabindex="0"><span class="seg__n">40</span></span><span class="seg" style="width:28.9%;background:#C9962B" data-tip="Unreviewed: 24 findings (29%)" tabindex="0"><span class="seg__n">24</span></span><span class="seg" style="width:13.3%;background:#4E79C9" data-tip="Source defect: 11 findings (13%)" tabindex="0"><span class="seg__n">11</span></span><span class="seg" style="width:9.6%;background:#3E8E63" data-tip="Already resolved: 8 findings (10%)" tabindex="0"><span class="seg__n">8</span></span></div><div class="legend"><span class="lg"><span class="lg__dot" style="background:#B04545"></span>Needs business input · 40</span><span class="lg"><span class="lg__dot" style="background:#C9962B"></span>Unreviewed · 24</span><span class="lg"><span class="lg__dot" style="background:#4E79C9"></span>Source defect · 11</span><span class="lg"><span class="lg__dot" style="background:#3E8E63"></span>Already resolved · 8</span></div>
+</section>
+
+<section>
+  <h2>Findings by severity</h2>
+  <div class="bar" tabindex="0" data-tip="High severity: 52 findings"><span class="bar__key">High</span><span class="bar__name"></span><span class="bar__track"><span class="bar__fill" style="width:100.0%;background:#7D2A2A"></span></span><span class="bar__val">52</span></div><div class="bar" tabindex="0" data-tip="Medium severity: 19 findings"><span class="bar__key">Medium</span><span class="bar__name"></span><span class="bar__track"><span class="bar__fill" style="width:36.5%;background:#A97070"></span></span><span class="bar__val">19</span></div><div class="bar" tabindex="0" data-tip="Low severity: 12 findings"><span class="bar__key">Low</span><span class="bar__name"></span><span class="bar__track"><span class="bar__fill" style="width:23.1%;background:#D8B6B6"></span></span><span class="bar__val">12</span></div>
+</section>
+
+<section>
+  <h2>Control totals</h2>
+  <p class="note">Net billed = invoices − credit notes. Totals tie.</p>
+  <table><thead><tr><th>Measure</th><th class="num">Records</th><th class="num">Value (synthetic units)</th></tr></thead><tbody><tr><td>Billing schedule (expected)</td><td class="num">1,126</td><td class="num">4,831,800</td></tr><tr><td>Invoices raised</td><td class="num">1,117</td><td class="num">4,685,380</td></tr><tr><td>Credit notes</td><td class="num">9</td><td class="num">30,100</td></tr><tr><td>Net billed</td><td class="num">1,108</td><td class="num">4,655,280</td></tr></tbody></table>
+</section>
+
+<section>
+  <h2>Data-quality checks</h2>
+  <p class="note">These failed rows contain errors deliberately added to the test data.</p>
+  <table><thead><tr><th>ID</th><th>Check</th><th>Dimension</th><th class="num">Rows tested</th><th class="num">Rows failed</th></tr></thead><tbody><tr><td>DQ01</td><td>Order line primary key unique</td><td>uniqueness</td><td class="num">160</td><td class="num"><span class="ok">0</span></td></tr><tr><td>DQ02</td><td>Invoice number unique</td><td>uniqueness</td><td class="num">1,117</td><td class="num"><span class="ok">0</span></td></tr><tr><td>DQ03</td><td>Invoice order line exists in contracts</td><td>referential integrity</td><td class="num">1,117</td><td class="num"><span class="flag">3 failed</span></td></tr><tr><td>DQ04</td><td>Mandatory invoice fields populated</td><td>completeness</td><td class="num">1,117</td><td class="num"><span class="ok">0</span></td></tr><tr><td>DQ05</td><td>Service end not before service start</td><td>validity</td><td class="num">160</td><td class="num"><span class="ok">0</span></td></tr><tr><td>DQ06</td><td>Billing period format is YYYY-MM</td><td>validity</td><td class="num">1,117</td><td class="num"><span class="ok">0</span></td></tr><tr><td>DQ07</td><td>Invoice amount is positive</td><td>validity</td><td class="num">1,117</td><td class="num"><span class="ok">0</span></td></tr><tr><td>DQ08</td><td>Customer id format consistent across extracts</td><td>consistency</td><td class="num">40</td><td class="num"><span class="flag">4 failed</span></td></tr></tbody></table>
+</section>
+
+<footer>
+  <span>Generated from pipeline outputs · run 972635a6</span>
+  <span>Fariza Zakaria · <a href="index.html">portfolio</a></span>
+</footer>
+
+<div id="tip" role="status"></div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  function show(el) {
+    tip.textContent = el.getAttribute('data-tip'); tip.style.opacity = 1;
+    var r = el.getBoundingClientRect();
+    tip.style.left = Math.min(r.left, window.innerWidth - 310) + 'px';
+    tip.style.top = (r.bottom + 6) + 'px';
+  }
+  function hide() { tip.style.opacity = 0; }
+  document.querySelectorAll('[data-tip]').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { show(el); });
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('focus', function () { show(el); });
+    el.addEventListener('blur', hide);
+  });
+})();
+</script>
+</body>
+</html>

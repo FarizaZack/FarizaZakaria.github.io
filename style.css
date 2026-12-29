@@ -104,7 +104,7 @@ em { font-style: italic; }
 .hero__title em { color: var(--ox); font-weight: 560; }
 
 /* masked line reveal */
-.line { display: block; overflow: hidden; }
+.line { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
 .line__in { display: inline-block; }
 
 .hero__row { margin-top: 34px; display: flex; gap: 40px; align-items: flex-end; flex-wrap: wrap; }
