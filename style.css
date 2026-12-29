@@ -446,3 +446,6 @@ em { font-style: italic; }
 	.nav__links a { padding: 13px 16px; border-bottom: var(--rule-soft); font-size: 13px; }
 	.nav__links a:last-child { border-bottom: none; }
 }
+
+/* taste preview: upright accent phrases */
+h1 em, h2 em { font-style: normal; }
