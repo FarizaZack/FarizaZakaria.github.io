@@ -37,6 +37,16 @@
 #report span{color:var(--ink-2);font-size:14px}
 @media(prefers-reduced-motion:reduce){#story .copy div{transition:none}}
 </style>
+<style>
+#story .story-title{position:absolute;left:5vw;right:5vw;top:84px;border-top:1px solid var(--ink);padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;z-index:2}
+#story .story-title span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ox)}
+#story .story-title strong{font:560 clamp(20px,2.4vw,30px)/1.2 var(--disp)}
+#story .story-title a{margin-left:auto;font-weight:600;font-size:14px;color:var(--ink)}
+#story .copy{top:24vh}
+#story #report{margin-top:9vh}
+@media(max-width:860px){#story .copy{top:28vh}#story #report{margin-top:6vh}#story .story-title a{margin-left:0}}
+</style>
+<style>#solutions{padding-bottom:0}#after-story{padding-top:0}#story .story-title a.skip{margin-left:14px;font-weight:400}</style>
 </head>
 <body>
 
@@ -195,6 +205,22 @@
 					<span class="entry__lock">🔒 Source repository private — walkthrough on request</span>
 				</p>
 			</article>
+		</section>
+
+<section id="story" aria-label="How the Revenue Assurance Pipeline works"><div class="stage">
+ <div class="story-title"><span>How it works</span><strong>Revenue Assurance Pipeline</strong><a href="case-study-billing-reconciliation.html">Read case study →</a><a class="skip" href="#after-story">Skip to next project ↓</a></div>
+ <div class="copy">
+  <div><b>THE PROBLEM</b><h2>Nine files that don't agree.</h2><p>Contracts, orders, invoices, credit notes and operational records, each telling part of the story. A personal project on synthetic data.</p></div>
+  <div><b>STEP ONE</b><h2>Line them up.</h2><p>2,928 rows loaded into one place, then checked for data quality.</p></div>
+  <div><b>STEP TWO</b><h2>Check every line.</h2><p>Ten reconciliation rules look for missing, duplicate and mismatched billing.</p></div>
+  <div><b>THE RESULT</b><h2>A list a person can act on.</h2><p>A flag is a question to review, not a confirmed error. 25 automated tests check the rules.</p></div>
+ </div>
+ <div id="field" aria-hidden="true"></div><div id="scan"></div>
+ <div id="report"><div><strong id="n1">0</strong><span>findings</span></div><div><strong id="n2">0</strong><span>unique records behind them</span></div></div>
+</div></section>
+
+		<section class="section section--cont" id="after-story">
+
 
 			<article class="entry reveal">
 				<div class="entry__id">
@@ -243,16 +269,7 @@
 			</article>
 		</section>
 
-<section id="story"><div class="stage">
- <div class="copy">
-  <div><b>THE PROBLEM</b><h2>Nine files that don't agree.</h2><p>Contracts, orders, invoices, credit notes and operational records, each telling part of the story. A personal project on synthetic data.</p></div>
-  <div><b>STEP ONE</b><h2>Line them up.</h2><p>2,928 rows loaded into one place, then checked for data quality.</p></div>
-  <div><b>STEP TWO</b><h2>Check every line.</h2><p>Ten reconciliation rules look for missing, duplicate and mismatched billing.</p></div>
-  <div><b>THE RESULT</b><h2>A list a person can act on.</h2><p>A flag is a question to review, not a confirmed error. 25 automated tests check the rules.</p></div>
- </div>
- <div id="field" aria-hidden="true"></div><div id="scan"></div>
- <div id="report"><div><strong id="n1">0</strong><span>findings</span></div><div><strong id="n2">0</strong><span>unique records behind them</span></div></div>
-</div></section>
+
 
 		<!-- What I Build -->
 		<section class="section" id="build">
@@ -406,7 +423,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function draw(){
  const W=innerWidth,H=innerHeight,p=clamp(-story.getBoundingClientRect().top/(story.offsetHeight-H));
  const sorted=ease(clamp((p-.18)/.2)),sc=clamp((p-.48)/.22),done=ease(clamp((p-.76)/.16));
- const wide=W>860,bx=wide?W*.46:W*.05,bw=wide?W*.49:W*.9,by=wide?H*.1:H*.42,bh=wide?H*.8:H*.52;
+ const wide=W>860,bx=wide?W*.46:W*.05,bw=wide?W*.49:W*.9,by=wide?H*.24:H*.54,bh=wide?H*.72:H*.43;
  const cols=2,per=N/cols,gap=14,cw=(bw-gap)/cols,rh=bh/per,w=Math.min(cw,330);
  rows.forEach((r,i)=>{
   const bad=BAD.has(i),hit=bad&&sc>(i%per+.5)/per;
