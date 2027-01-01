@@ -18,6 +18,25 @@
 	<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,560;1,9..144,340;1,9..144,560&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 	<link rel="stylesheet" href="style.css?v=2026-12-29" />
 	<link rel="stylesheet" href="keyboard.css?v=1" />
+<style>
+#story{height:420vh;position:relative}
+#story .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#story .copy{position:absolute;left:5vw;top:13vh;width:min(440px,90vw)}
+#story .copy div{position:absolute;opacity:0;transform:translateY(24px);transition:.5s}
+#story .copy div.on{opacity:1;transform:none}
+#story h2{font:400 clamp(28px,3.6vw,46px)/1.08 var(--disp);margin-bottom:10px}
+#story .copy p{color:var(--ink-2)}
+#story .copy b{color:var(--ox);font-size:12px;letter-spacing:.1em}
+#field{position:absolute;left:0;top:0;width:100%;height:100%}
+.r{position:absolute;left:0;top:0;height:22px;border:1px solid var(--ink);background:var(--paper);display:flex;gap:6px;align-items:center;padding:0 6px;will-change:transform}
+.r i{height:5px;background:#C9C2AE;display:block}
+.r.bad{border-color:var(--ox);background:var(--ox)}.r.bad i{background:var(--paper)}
+#scan{position:absolute;height:2px;background:var(--ox);opacity:0}
+#report{position:absolute;opacity:0;border-top:2px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#report strong{display:block;font:560 clamp(44px,7vw,92px)/1 var(--disp);color:var(--ox)}
+#report span{color:var(--ink-2);font-size:14px}
+@media(prefers-reduced-motion:reduce){#story .copy div{transition:none}}
+</style>
 </head>
 <body>
 
@@ -224,6 +243,17 @@
 			</article>
 		</section>
 
+<section id="story"><div class="stage">
+ <div class="copy">
+  <div><b>THE PROBLEM</b><h2>Nine files that don't agree.</h2><p>Contracts, orders, invoices, credit notes and operational records, each telling part of the story. A personal project on synthetic data.</p></div>
+  <div><b>STEP ONE</b><h2>Line them up.</h2><p>2,928 rows loaded into one place, then checked for data quality.</p></div>
+  <div><b>STEP TWO</b><h2>Check every line.</h2><p>Ten reconciliation rules look for missing, duplicate and mismatched billing.</p></div>
+  <div><b>THE RESULT</b><h2>A list a person can act on.</h2><p>A flag is a question to review, not a confirmed error. 25 automated tests check the rules.</p></div>
+ </div>
+ <div id="field" aria-hidden="true"></div><div id="scan"></div>
+ <div id="report"><div><strong id="n1">0</strong><span>findings</span></div><div><strong id="n2">0</strong><span>unique records behind them</span></div></div>
+</div></section>
+
 		<!-- What I Build -->
 		<section class="section" id="build">
 			<div class="section__head reveal">
@@ -363,5 +393,36 @@
 
 	<script src="script.js?v=2026-ledger"></script>
 	<script src="keyboard.js?v=1"></script>
+<script>(()=>{
+const field=document.getElementById('field'),story=document.getElementById('story'),copy=[...document.querySelectorAll('#story .copy div')],
+scan=document.getElementById('scan'),report=document.getElementById('report'),n1=document.getElementById('n1'),n2=document.getElementById('n2');
+const N=48,BAD=new Set([3,8,13,19,22,27,31,36,41,45]);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const rows=[...Array(N)].map((_,i)=>{const e=document.createElement('div');e.className='r';
+ e.innerHTML=[18,34,14,22].map(w=>`<i style="width:${w}%"></i>`).join('');field.appendChild(e);
+ return{e,x:rnd(),y:rnd(),a:rnd()*70-35}});
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){
+ const W=innerWidth,H=innerHeight,p=clamp(-story.getBoundingClientRect().top/(story.offsetHeight-H));
+ const sorted=ease(clamp((p-.18)/.2)),sc=clamp((p-.48)/.22),done=ease(clamp((p-.76)/.16));
+ const wide=W>860,bx=wide?W*.46:W*.05,bw=wide?W*.49:W*.9,by=wide?H*.1:H*.42,bh=wide?H*.8:H*.52;
+ const cols=2,per=N/cols,gap=14,cw=(bw-gap)/cols,rh=bh/per,w=Math.min(cw,330);
+ rows.forEach((r,i)=>{
+  const bad=BAD.has(i),hit=bad&&sc>(i%per+.5)/per;
+  const sx=bx+r.x*(bw-w*.7),sy=by+r.y*(bh-22),tx=bx+Math.floor(i/per)*(cw+gap),ty=by+(i%per)*rh;
+  let x=mix(sx,tx,sorted),y=mix(sy,ty,sorted),op=1;
+  if(done){ if(bad){const k=[...BAD].indexOf(i);x=mix(x,bx,done);y=mix(y,by+bh*.38+k*Math.min(26,bh*.6/10),done)} else op=1-done }
+  r.e.style.width=mix(w*.7,cw,sorted)+'px';r.e.style.height=Math.min(22,rh-3)+'px';
+  r.e.style.transform=`translate(${x}px,${y}px) rotate(${mix(r.a,0,sorted)}deg)`;r.e.style.opacity=op;
+  r.e.classList.toggle('bad',hit);
+ });
+ scan.style.cssText=`left:${bx}px;width:${bw}px;top:${by+bh*sc}px;opacity:${sc>0&&sc<1?1:0}`;
+ report.style.cssText=`left:${bx}px;width:${bw}px;top:${by}px;opacity:${done}`;
+ n1.textContent=Math.round(83*done);n2.textContent=Math.round(58*done);
+ const k=p<.2?0:p<.47?1:p<.75?2:3;copy.forEach((c,i)=>c.classList.toggle('on',i===k));
+}
+let q=false;addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;draw()})}},{passive:true});addEventListener('resize',draw);draw();
+})();</script>
 </body>
 </html>
