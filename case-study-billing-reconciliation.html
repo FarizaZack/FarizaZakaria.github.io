@@ -11,7 +11,7 @@
 	<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,400;0,9..144,560;1,9..144,340;1,9..144,560&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 	<link rel="stylesheet" href="style.css?v=2026-ledger" />
 	<style>
-		/* case-study page additions — tokens come from style.css */
+		/* case-study page additions: tokens come from style.css */
 		.cs { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 70px; }
 		.cs__eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 42px 0 10px; }
 		.cs h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.08; max-width: 820px; }
@@ -91,10 +91,10 @@
 			<p>
 				A tested pipeline that loads nine billing-related data files into one SQL database, checks
 				the data quality on the way in, then compares contract, delivery and billing records using
-				ten SQL rules — treating every difference as <strong>evidence, not a verdict</strong>:
+				ten SQL rules. Every difference is treated as <strong>evidence, not a verdict</strong>:
 			</p>
 			<ul>
-				<li>Every issue found is sorted into one of four outcomes — needs business input, unreviewed, source defect, or already resolved — and nothing is automatically confirmed as an error. Each finding carries the evidence that raised it.</li>
+				<li>Every issue found is sorted into one of four outcomes: needs business input, unreviewed, source defect, or already resolved. Nothing is automatically confirmed as an error. Each finding carries the evidence that raised it.</li>
 				<li>The rules make room for legitimate cases: a reinstated service is not flagged as billed-after-termination, and a duplicate already reversed by a credit note is flagged, never silently deleted.</li>
 				<li>Control totals between source and output must tie before any result is trusted, and every run is logged with row counts in and out.</li>
 			</ul>
@@ -113,9 +113,9 @@
 		<section>
 			<h2>SQL skills demonstrated</h2>
 			<ul>
-				<li><strong>Multi-source reconciliation joins</strong> — LEFT JOINs across the loaded sources to find scheduled billing with no invoice, orphan invoices (an invoice pointing to an order that does not exist) and credit notes without a valid reference.</li>
-				<li><strong>Window functions</strong> — ROW_NUMBER() OVER (PARTITION BY …) to resolve each line's latest lifecycle event, so reinstated services are not falsely flagged.</li>
-				<li><strong>Duplicate detection</strong> — GROUP BY with HAVING on business keys, separating true duplicates from legitimate recurring billing.</li>
+				<li><strong>Multi-source reconciliation joins</strong>: LEFT JOINs across the loaded sources to find scheduled billing with no invoice, orphan invoices (an invoice pointing to an order that does not exist) and credit notes without a valid reference.</li>
+				<li><strong>Window functions</strong>: ROW_NUMBER() OVER (PARTITION BY …) to resolve each line's latest lifecycle event, so reinstated services are not falsely flagged.</li>
+				<li><strong>Duplicate detection</strong>: GROUP BY with HAVING on business keys, separating true duplicates from legitimate recurring billing.</li>
 				<li><strong>CTEs</strong> (named step-by-step sub-queries) that keep each rule readable; <strong>CASE</strong> and <strong>COALESCE</strong> for classifying results and cleaning inconsistent reference formats; <strong>EXISTS</strong> for reference checks.</li>
 				<li>One shared SQL layer answers "when did this service really end?" once, so every rule works from the same answer.</li>
 			</ul>
@@ -147,7 +147,7 @@
 			</table>
 			<p style="margin-top:12px">
 				Validation works backwards from a known answer: the data generator records every defect it
-				plants, and the test suite asserts the pipeline finds <em>exactly those</em> — and nothing
+				plants, and the test suite asserts the pipeline finds <em>exactly those</em> and nothing
 				else. Runs are reproducible from a fixed seed.
 			</p>
 		</section>
@@ -157,7 +157,7 @@
 			<p class="cs__links">
 				<a href="billing-reconciliation-dashboard.html">Live dashboard demo →</a>
 			</p>
-			<p class="cs__lockline">🔒 Source repository currently private — a code walkthrough is available on request.</p>
+			<p class="cs__lockline">🔒 Source repository currently private. A code walkthrough is available on request.</p>
 		</section>
 
 		<footer class="cs__foot">

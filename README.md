@@ -1,4 +1,4 @@
-# Fariza Zakaria — Portfolio
+# Fariza Zakaria: Portfolio
 
 A modern, single-page personal portfolio positioning me at the intersection of
 **finance, data, and AI automation**.
@@ -6,15 +6,15 @@ A modern, single-page personal portfolio positioning me at the intersection of
 🔗 **Live site:** https://farizazack.github.io/
 
 ## Sections
-- **Hero** — identity and focus
-- **About** — background (finance/accounting + data + automation)
-- **Featured Projects** — SQL analytics, R fraud analysis, Tableau dashboards
+- **Hero**: identity and focus
+- **About**: background (finance/accounting + data + automation)
+- **Featured Projects**: SQL analytics, R fraud analysis, Tableau dashboards
 - **Skills & Tools**
 - **Finance · Data · AI Focus**
 - **Contact**
 
 ## Built with
-- Plain HTML, CSS, and a little vanilla JavaScript — no framework, no build step
+- Plain HTML, CSS, and a little vanilla JavaScript, no framework, no build step
 - Fully responsive, dependency-free (inline SVG icons)
 - Hosted on GitHub Pages
 

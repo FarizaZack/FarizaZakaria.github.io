@@ -1,4 +1,4 @@
-/* The Ledger — motion system
+/* The Ledger: motion system
    Vanilla JS only: hamburger nav, hero entrance, IntersectionObserver
    reveals with stagger, the live ledger grid, and the sticky cover
    offset for the dark finale. Everything respects reduced motion. */

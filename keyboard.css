@@ -1,5 +1,5 @@
 /* ============================================================
-   Mini shortcut keyboard — hero aside component.
+   Mini shortcut keyboard: hero aside component.
    TRUE CSS 3D: the board is tilted and rotated like a real
    object on a desk; every key is a box with top, front and
    side faces; the casing is a thick slab with a soft ground
@@ -65,7 +65,7 @@
 
 /* the board, resting at a natural desk angle.
    VISUAL LAYER ONLY: Chromium hit-tests this 3D subtree with wrong
-   geometry (phantom hit zones, missing zones — verified by probe),
+   geometry (phantom hit zones, missing zones: verified by probe),
    so pointer events are off here; the flat .kb__hits layer that
    keyboard.js builds handles all pointer interaction instead.
    Keyboard focus and Enter on the real links are unaffected. */
@@ -260,7 +260,7 @@
 .kb__key:focus-visible { outline: none; }
 .kb__key:focus-visible .kb__face--top { outline: 2px solid var(--ox); outline-offset: 3px; }
 
-/* caption under the board — same voice as the ledger grid's caption */
+/* caption under the board: same voice as the ledger grid's caption */
 .kb__cap {
 	margin-top: 2px;
 	font-size: 10.5px;
@@ -272,7 +272,7 @@
 }
 .kb__cap em { font-style: normal; color: var(--ox); }
 
-/* reduced motion: object stays 3D but static — no float, no tilt,
+/* reduced motion: object stays 3D but static: no float, no tilt,
    presses switch states instantly */
 @media (prefers-reduced-motion: reduce) {
 	.kb__scene, .kb__scene.is-settle { transform: none; transition: none; }

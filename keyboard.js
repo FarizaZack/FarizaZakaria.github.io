@@ -1,4 +1,4 @@
-/* Mini shortcut keyboard — behaviour layer.
+/* Mini shortcut keyboard: behaviour layer.
    Vanilla JS, self-contained IIFE. The keys are plain <a> links,
    so everything here is enhancement only: pointer tilt on the
    board, press/spring animation classes, and an idle float that
@@ -135,7 +135,7 @@
 
 	/* ---------- pointer tilt (rAF-throttled, like the ledger grid) ---------- */
 	var raf = null, px = 0, py = 0, over = false;
-	var MAX = 2.5; /* degrees — kept small so keys don't shift away from the cursor */
+	var MAX = 2.5; /* degrees: kept small so keys don't shift away from the cursor */
 	function applyTilt() {
 		raf = null;
 		var r = wrap.getBoundingClientRect();
